@@ -1,0 +1,21 @@
+{
+  "name": "@docrag/tools",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "ingest": "tsx src/ingest.ts",
+    "eval:dataset": "tsx src/eval/generate-dataset.ts",
+    "eval:retrieval": "tsx src/eval/retrieval.ts",
+    "eval:answers": "tsx src/eval/answers.ts",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "dependencies": {
+    "pdfjs-dist": "^6.5.438"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

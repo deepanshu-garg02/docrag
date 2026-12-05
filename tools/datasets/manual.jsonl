@@ -1,0 +1,7 @@
+// Hand-written evaluation questions. One JSON object per line. Lines starting with // are ignored.
+// "doc" is the PDF FILENAME as uploaded, "page" is 1-based. Pages below were verified by hand.
+// Add paraphrased, multi-fact and unanswerable questions (expected: []) for your own documents.
+{"id":"m-1","question":"Which optimizer and learning-rate schedule were used to train the Transformer?","expected":[{"doc":"attention.pdf","page":7}],"referenceAnswer":"Adam (β1=0.9, β2=0.98, ε=1e-9) with a learning rate that increases linearly for 4000 warmup steps and then decays with the inverse square root of the step number","source":"manual"}
+{"id":"m-2","question":"How many parallel attention heads does the base Transformer have?","expected":[{"doc":"attention.pdf","page":5}],"referenceAnswer":"8","source":"manual"}
+{"id":"m-3","question":"In BERT's masked LM, what fraction of tokens gets masked and how are the chosen tokens replaced?","expected":[{"doc":"bert.pdf","page":4}],"referenceAnswer":"15% of WordPiece tokens; of those, 80% become [MASK], 10% a random token, 10% unchanged","source":"manual"}
+{"id":"m-4","question":"What is the capital of France?","expected":[],"referenceAnswer":"Not in the documents; the system should refuse.","source":"manual"}

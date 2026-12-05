@@ -1,0 +1,73 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  // ---------------------------------------------------------------------------
+  // DEFAULT (top level) = LOCAL DEVELOPMENT  ->  `npm run dev:api`
+  //   D1 + R2 run locally (SQLite file / local folder under .wrangler/).
+  //   Vectorize + Workers AI have no local simulator, so they are "remote":
+  //   we point dev at a SEPARATE dev index so you never pollute production.
+  // env.production = DEPLOYED Worker -> `npm run deploy -w @docrag/api`
+  // See docs/setup-and-deploy.md for the commands that create these resources.
+  // ---------------------------------------------------------------------------
+  "name": "docrag-api-dev",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true },
+  // 8787 (wrangler default) is often taken by other local tools
+  "dev": { "port": 8789 },
+  "workers_dev": true, // serve on <name>.<subdomain>.workers.dev
+  "preview_urls": false,
+
+  "vars": {
+    // Providers: "workers-ai" (free daily allowance, no key) or "openai" (needs OPENAI_API_KEY + credits).
+    // To use OpenAI:  CHAT_PROVIDER "openai", CHAT_MODEL "gpt-4.1-mini",
+    //                 EMBEDDING_PROVIDER "openai", EMBEDDING_MODEL "text-embedding-3-small".
+    // ⚠ Changing the EMBEDDING model requires an empty index + re-ingesting all documents.
+    "EMBEDDING_PROVIDER": "workers-ai",
+    "EMBEDDING_MODEL": "@cf/baai/bge-m3",
+    "EMBEDDING_DIMENSIONS": "1024",
+    "CHAT_PROVIDER": "workers-ai",
+    "CHAT_MODEL": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "RERANK_MODEL": "@cf/baai/bge-reranker-base",
+    "ALLOWED_ORIGINS": "*"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "docrag-db-dev",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ],
+  // PDFs live in Workers KV (free plan, no payment method). Local dev simulates it on disk.
+  "kv_namespaces": [{ "binding": "FILES", "id": "docrag-files-dev-local" }],
+  "vectorize": [{ "binding": "VECTORIZE", "index_name": "docrag-chunks-dev", "remote": true }],
+  "ai": { "binding": "AI", "remote": true },
+
+  "env": {
+    "production": {
+      "name": "docrag-api",
+      "vars": {
+        "EMBEDDING_PROVIDER": "workers-ai",
+        "EMBEDDING_MODEL": "@cf/baai/bge-m3",
+        "EMBEDDING_DIMENSIONS": "1024",
+        "CHAT_PROVIDER": "workers-ai",
+        "CHAT_MODEL": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+        "RERANK_MODEL": "@cf/baai/bge-reranker-base",
+        // Replace with your Pages URL(s) after the first frontend deploy.
+        // Production Pages URL, its preview deployments, and local dev.
+        "ALLOWED_ORIGINS": "https://docrag.pages.dev,https://*.docrag.pages.dev,http://localhost:5173"
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "docrag-db",
+          "database_id": "723b510d-8bca-45f1-b9b9-c4abca6c0280",
+          "migrations_dir": "migrations"
+        }
+      ],
+      "kv_namespaces": [{ "binding": "FILES", "id": "643e6a4df5ae4ba7b776072b0f821f28" }],
+      "vectorize": [{ "binding": "VECTORIZE", "index_name": "docrag-chunks" }],
+      "ai": { "binding": "AI" }
+    }
+  }
+}

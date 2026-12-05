@@ -1,0 +1,5 @@
+# Copy to .dev.vars (git-ignored) for local development.
+# In production set these with:  npx wrangler secret put OPENAI_API_KEY --env production
+OPENAI_API_KEY=sk-...
+# Optional. If set, the web app asks for it and sends it as the x-app-passcode header.
+APP_PASSCODE=

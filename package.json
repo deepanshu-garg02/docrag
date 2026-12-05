@@ -1,0 +1,13 @@
+{
+  "name": "docrag",
+  "private": true,
+  "type": "module",
+  "workspaces": ["packages/*", "apps/*", "tools"],
+  "scripts": {
+    "dev:api": "npm run dev -w @docrag/api",
+    "dev:web": "npm run dev -w @docrag/web",
+    "test": "npm test -w @docrag/core",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "build:web": "npm run build -w @docrag/web"
+  }
+}
