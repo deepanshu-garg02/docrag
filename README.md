@@ -74,7 +74,12 @@ Full setup, including the production deploy to Cloudflare, is in **[docs/setup-a
 ## Measured results
 On 27 synthetic questions over two papers, hybrid + rerank found the right page first 77.8% of the time and within the top 5 96.3% of the time. Full numbers and findings are in [docs/eval-results.md](docs/eval-results.md).
 
+## Live
+- App: **https://docrag.pages.dev** (passcode protected)
+- API: https://docrag-api.deepanshu1999.workers.dev
+
 ## Documentation
+- [Operations](docs/operations.md): where everything lives, deploying changes, **changing the passcode**, daily limits
 - [Architecture](docs/architecture.md): components, data flow, data model and the API reference
 - [Setup and deploy](docs/setup-and-deploy.md): Cloudflare resources, secrets, deploying
 - [Architecture Decision Records](docs/adr/): why each major choice was made

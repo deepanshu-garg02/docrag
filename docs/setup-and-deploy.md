@@ -62,7 +62,7 @@ npx wrangler vectorize create-metadata-index docrag-chunks --property-name=docId
 ```bash
 npm run db:migrate:prod
 npx wrangler secret put OPENAI_API_KEY --env production   # only if a provider is "openai"
-npx wrangler secret put APP_PASSCODE --env production     # recommended for a public URL
+npx wrangler secret put APP_PASSCODE --env production     # recommended for a public URL (changing it later: operations.md §3)
 ```
 
 ### 2.3 Deploy the API Worker
@@ -134,4 +134,4 @@ If you outgrow the free tier, the Workers Paid plan is $5/month and raises every
 | Filtering by document returns nothing | The metadata index on `docId` was created after the vectors were inserted. Re-ingest those docs. |
 | A just-uploaded doc isn't found | Vectorize is eventually consistent. Wait a few seconds. |
 | "No extractable text found" | Scanned PDF. OCR isn't supported yet. |
-| 401 errors | The passcode is wrong. Clear it via devtools → localStorage `docrag.passcode`. |
+| 401 errors / passcode screen keeps coming back | The passcode is wrong or was changed. See [operations.md §3](operations.md#3-passcode). |
